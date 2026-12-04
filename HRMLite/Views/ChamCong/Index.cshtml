@@ -1,0 +1,11 @@
+@model IEnumerable<HRMLite.Models.BangCong>
+@{ ViewData["Title"] = "Chấm công"; }
+<h2>Chấm công</h2>
+@if(TempData["Success"] != null){<div class="alert alert-success">@TempData["Success"]</div>}
+@if(TempData["Error"] != null){<div class="alert alert-danger">@TempData["Error"]</div>}
+@if(!User.IsInRole("HR") && !User.IsInRole("Admin") && !User.IsInRole("Manager")){
+<div class="mb-3 d-flex gap-2"><form asp-action="CheckIn" method="post"><button class="btn btn-success">Check-in</button></form><form asp-action="CheckOut" method="post"><button class="btn btn-primary">Check-out</button></form></div>}
+<form method="get" class="mb-3"><input type="date" name="date" value="@ViewBag.Date" class="form-control d-inline-block" style="max-width:220px" /><button class="btn btn-outline-primary">Xem</button></form>
+<table class="table table-striped"><thead><tr><th>Mã NV</th><th>Họ tên</th><th>Check-in</th><th>Check-out</th><th>Số giờ</th><th>Trạng thái</th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td>@x.NhanVien?.MaNhanVien</td><td>@x.NhanVien?.HoTen</td><td>@x.ChiTiet?.CheckIn?.ToString("HH:mm:ss")</td><td>@x.ChiTiet?.CheckOut?.ToString("HH:mm:ss")</td><td>@x.ChiTiet?.SoGio</td><td>@x.TrangThai</td></tr>}
+</tbody></table>

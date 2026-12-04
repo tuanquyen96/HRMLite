@@ -1,0 +1,97 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+<section class="hero">
+    <p class="eyebrow">HỆ THỐNG QUẢN LÝ NHÂN SỰ</p>
+    <h1>HRM Lite</h1>
+    <p class="lead">Nền tảng hỗ trợ quản lý hồ sơ nhân viên, chấm công, đơn từ và tính lương.</p>
+    <div class="running"><span class="dot"></span>Ứng dụng ASP.NET Core MVC đang hoạt động</div>
+</section>
+
+<section class="mt-4">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+        <div><p class="eyebrow">TỔNG QUAN</p><h2>Các phân hệ hệ thống</h2></div>
+        <span class="text-secondary small">Nhóm 3 · DT13</span>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <a class="module-card" asp-controller="NhanVien" asp-action="Index">
+                <b>01 · Nhân sự</b>
+                <h5 class="mt-3">Quản lý hồ sơ nhân viên</h5>
+                <p>Hồ sơ, phòng ban, chức vụ, hợp đồng và thông tin liên quan.</p>
+                <small>@ViewBag.EmployeeCount hồ sơ nhân viên</small>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a class="module-card" asp-controller="PhongBan" asp-action="Index">
+                <b>02 · Tổ chức</b>
+                <h5 class="mt-3">Phòng ban</h5>
+                <p>Quản lý cơ cấu tổ chức và danh mục phòng ban.</p>
+                <small>@ViewBag.DepartmentCount phòng ban</small>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a class="module-card" asp-controller="ChucVu" asp-action="Index">
+                <b>03 · Chức danh</b>
+                <h5 class="mt-3">Quản lý chức vụ</h5>
+                <p>Quản lý chức danh, lương cơ bản và mức lương đóng bảo hiểm.</p>
+                <small>@ViewBag.PositionCount chức vụ</small>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a class="module-card" asp-controller="ChamCong" asp-action="Index">
+                <b>04 · Chấm công</b>
+                <h5 class="mt-3">Check-in, Check-out</h5>
+                <p>Ghi nhận giờ vào/ra, số giờ làm và trạng thái đi trễ/về sớm.</p>
+                <small>Mở phân hệ chấm công</small>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a class="module-card" asp-controller="NghiPhep" asp-action="Index">
+                <b>05 · Nghỉ phép</b>
+                <h5 class="mt-3">Quản lý đơn nghỉ phép</h5>
+                <p>Gửi đơn, theo dõi trạng thái và duyệt hoặc từ chối đơn.</p>
+                <small>Mở phân hệ nghỉ phép</small>
+            </a>
+        </div>
+        @if (User.IsInRole("HR") || User.IsInRole("Admin") || User.IsInRole("Manager"))
+        {
+            <div class="col-md-6">
+                <a class="module-card" asp-controller="CaLamViec" asp-action="Index">
+                    <b>06 · Ca làm việc</b>
+                    <h5 class="mt-3">Quản lý ca làm</h5>
+                    <p>Khai báo ca làm, giờ bắt đầu, giờ kết thúc và thời gian cho phép đi trễ.</p>
+                    <small>Mở quản lý ca làm</small>
+                </a>
+            </div>
+            <div class="col-md-6">
+                <a class="module-card" asp-controller="LichLamViec" asp-action="Index">
+                    <b>07 · Lịch làm việc</b>
+                    <h5 class="mt-3">Phân ca nhân viên</h5>
+                    <p>Phân công nhân viên vào ca làm theo từng ngày.</p>
+                    <small>Mở lịch làm việc</small>
+                </a>
+            </div>
+        }
+        @if (User.IsInRole("HR") || User.IsInRole("Admin"))
+        {
+            <div class="col-md-6">
+                <a class="module-card" asp-controller="BangLuong" asp-action="Index">
+                    <b>08 · Tiền lương</b>
+                    <h5 class="mt-3">Tính và chốt bảng lương</h5>
+                    <p>Tổng hợp ngày công, phép, OT, phụ cấp, bảo hiểm và thực lĩnh.</p>
+                    <small>Mở phân hệ bảng lương</small>
+                </a>
+            </div>
+            <div class="col-md-6">
+                <a class="module-card" asp-controller="Home" asp-action="Dashboard">
+                    <b>09 · Báo cáo & API</b>
+                    <h5 class="mt-3">Dashboard ReactJS</h5>
+                    <p>Biểu đồ nhân sự, tình hình chấm công, nghỉ phép và chi phí lương.</p>
+                    <small>Mở Dashboard ReactJS</small>
+                </a>
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,8 @@
+@model HRMLite.Models.LichLamViec
+@{ ViewData["Title"] = "Phân ca làm việc"; }
+<h2>Phân ca làm việc</h2>
+<form method="post"><div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="mb-3"><label class="form-label">Nhân viên</label><select asp-for="NhanVienId" asp-items="ViewBag.Employees" class="form-select"><option value="">-- Chọn nhân viên --</option></select></div>
+<div class="mb-3"><label class="form-label">Ca làm việc</label><select asp-for="CaLamViecId" asp-items="ViewBag.Shifts" class="form-select"><option value="">-- Chọn ca --</option></select></div>
+<div class="mb-3"><label class="form-label">Ngày làm</label><input asp-for="NgayLam" type="date" class="form-control" /></div>
+<button class="btn btn-primary">Lưu</button> <a asp-action="Index" class="btn btn-secondary">Quay lại</a></form>

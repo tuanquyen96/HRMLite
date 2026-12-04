@@ -1,0 +1,10 @@
+@model HRMLite.Models.BangLuong
+@{ ViewData["Title"] = "Chi tiết bảng lương"; }
+<h2>Bảng lương tháng @Model.Thang/@Model.Nam</h2>
+@if(TempData["Error"] != null){<div class="alert alert-danger">@TempData["Error"]</div>}
+@if(TempData["Success"] != null){<div class="alert alert-success">@TempData["Success"]</div>}
+<p>Trạng thái: <strong>@Model.TrangThai</strong> | Tổng thực lĩnh: <strong>@Model.TongTien.ToString("N0") đ</strong></p>
+@if(Model.TrangThai=="Draft"){<form asp-action="Approve" method="post"><input type="hidden" name="id" value="@Model.Id" /><button class="btn btn-success">Chốt bảng lương</button></form>}
+<table class="table table-bordered mt-3"><thead><tr><th>Nhân viên</th><th>Công chuẩn</th><th>Công thực tế</th><th>Lương theo công</th><th>Phụ cấp</th><th>OT</th><th>BHXH</th><th>BHYT</th><th>Thuế TNCN</th><th>Khấu trừ khác</th><th>Thực lĩnh</th></tr></thead><tbody>
+@foreach(var x in Model.ChiTiets){<tr><td>@x.NhanVien?.HoTen</td><td>@x.NgayCongChuan</td><td>@x.NgayCongThucTe</td><td>@x.LuongCoBan.ToString("N0")</td><td>@x.PhuCap.ToString("N0")</td><td>@x.OTAmount.ToString("N0")</td><td>@x.BHXH.ToString("N0")</td><td>@x.BHYT.ToString("N0")</td><td>@x.ThueTNCN.ToString("N0")</td><td>@x.KhauTru.ToString("N0")</td><td>@x.ThucLinh.ToString("N0")</td></tr>}
+</tbody></table><a asp-action="Index" class="btn btn-secondary">Quay lại</a>
