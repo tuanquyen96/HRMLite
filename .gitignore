@@ -6,3 +6,9 @@
 *.user
 *.suo
 .env
+account.txt
+**/account.txt
+**/node_modules/
+HRMLite/appsettings.Development.json
+HRMLite/wwwroot/uploads/
+publish/
