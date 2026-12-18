@@ -1,0 +1,7 @@
+
+body { background: #f3f6fb; color: #172b4d; }
+.eyebrow { color: #54749c; font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
+h1 { font-weight: 750; color: #17365d; }
+.card,.stat-card { border: 1px solid #e3eaf3; border-radius: 14px; box-shadow: 0 4px 18px rgba(30,60,90,.05); background: #fff; }
+.stat-card { height: 100%; padding: 1rem; color: #66758a; }
+.stat-card strong { display: block; margin-top: .4rem; color: #17365d; font-size: 1.6rem; }

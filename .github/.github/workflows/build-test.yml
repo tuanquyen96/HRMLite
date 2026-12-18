@@ -1,0 +1,41 @@
+name: Build and test HRM Lite
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Restore
+        run: dotnet restore HRMLite.sln
+      - name: Build
+        run: dotnet build HRMLite.sln --configuration Release --no-restore
+      - name: Run unit tests
+        run: dotnet test HRMLite.sln --configuration Release --no-build --logger "console;verbosity=normal"
+
+  react:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: HRMLite/ClientApp
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Build React dashboard
+        run: npm run build

@@ -84,18 +84,3 @@ Danh sách chi tiết các kiểm thử tuần 7 xem tại `Docs/Tuan7/`.
 
 Tài khoản demo được seed trong `HRMLite/Data/DbInitializer.cs`. Chỉ sử dụng cho môi trường học tập/local. Hãy đổi mật khẩu và chuyển sang cấu hình bí mật trước khi triển khai công khai. Không commit file `account.txt` hoặc thông tin mật khẩu riêng.
 
-## 8. Publish thử nghiệm
-
-```powershell
-dotnet publish HRMLite/HRMLite.csproj -c Release -o publish
-```
-
-Chạy thử bản publish trên máy đích, kiểm tra connection string, migration, đăng nhập, các vai trò, chấm công, nghỉ phép, bảng lương và API trước khi nghiệm thu. Đây là hướng dẫn publish; nhóm cần tự chạy và ghi kết quả thực tế vào báo cáo tuần 7.
-
-## 9. Lưu ý trước khi triển khai thật
-
-- Kiểm tra lại tỷ lệ BHXH, BHYT, thuế, OT và khấu trừ theo quy định/đề bài; không dùng mặc định 0 làm cấu hình production.
-- Thay mật khẩu demo, dùng HTTPS, cấu hình secrets qua môi trường.
-- Chỉ bật Swagger ở môi trường Development.
-- Thực hiện kiểm thử SQL Server và phân quyền bằng các tài khoản có vai trò khác nhau.
-- Không tuyên bố đạt ngưỡng hiệu năng hoặc coverage nếu chưa đo bằng môi trường kiểm thử thực tế.

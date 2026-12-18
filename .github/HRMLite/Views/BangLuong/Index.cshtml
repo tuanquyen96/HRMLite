@@ -1,0 +1,9 @@
+@model IEnumerable<HRMLite.Models.BangLuong>
+@{ ViewData["Title"] = "Bảng lương"; }
+<h2>Bảng lương</h2>
+<form asp-action="Calculate" method="post" class="row g-2 mb-3"><div class="col-auto"><input type="number" name="month" min="1" max="12" value="@DateTime.Today.Month" class="form-control" /></div><div class="col-auto"><input type="number" name="year" min="2000" max="2100" value="@DateTime.Today.Year" class="form-control" /></div><div class="col-auto"><button class="btn btn-primary">Tính bảng lương</button></div></form>
+@if(TempData["Success"] != null){<div class="alert alert-success">@TempData["Success"]</div>}
+@if(TempData["Error"] != null){<div class="alert alert-danger">@TempData["Error"]</div>}
+<table class="table table-striped"><thead><tr><th>Kỳ lương</th><th>Số nhân viên</th><th>Tổng thực lĩnh</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td>@x.Thang/@x.Nam</td><td>@x.TongNhanVien</td><td>@x.TongTien.ToString("N0") đ</td><td>@x.TrangThai</td><td><a asp-action="Details" asp-route-id="@x.Id">Chi tiết</a></td></tr>}
+</tbody></table>

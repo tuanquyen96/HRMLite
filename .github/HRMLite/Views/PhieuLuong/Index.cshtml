@@ -1,0 +1,54 @@
+@model IEnumerable<HRMLite.Models.ChiTietBangLuong>
+@{
+    ViewData["Title"] = "Phiếu lương cá nhân";
+    var rows = Model.ToList();
+    var latest = rows.FirstOrDefault();
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Phiếu lương cá nhân</h2>
+        <p class="text-secondary mb-0">Danh sách các kỳ lương đã được chốt.</p>
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Trang chủ</a>
+</div>
+@if (!rows.Any())
+{
+    <div class="alert alert-info">Chưa có phiếu lương được công bố cho tài khoản này.</div>
+}
+else
+{
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Phiếu lương gần nhất · @latest!.BangLuong!.Thang/@latest.BangLuong.Nam</h5>
+            <div class="row g-3">
+                <div class="col-md-3"><div class="text-secondary small">Lương theo công</div><strong>@latest.LuongCoBan.ToString("N0") đ</strong></div>
+                <div class="col-md-3"><div class="text-secondary small">Phụ cấp</div><strong>@latest.PhuCap.ToString("N0") đ</strong></div>
+                <div class="col-md-3"><div class="text-secondary small">Tổng khấu trừ</div><strong>@((latest.BHXH + latest.BHYT + latest.ThueTNCN + latest.KhauTru).ToString("N0")) đ</strong></div>
+                <div class="col-md-3"><div class="text-secondary small">Thực lĩnh</div><strong class="text-success fs-5">@latest.ThucLinh.ToString("N0") đ</strong></div>
+            </div>
+        </div>
+    </div>
+    @foreach (var item in rows)
+    {
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <strong>Kỳ lương tháng @item.BangLuong!.Thang/@item.BangLuong.Nam</strong>
+                <span class="badge text-bg-success">Đã chốt</span>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-6 col-md-3"><span class="text-secondary small">Ngày công chuẩn</span><div>@item.NgayCongChuan</div></div>
+                    <div class="col-6 col-md-3"><span class="text-secondary small">Ngày công thực tế</span><div>@item.NgayCongThucTe</div></div>
+                    <div class="col-6 col-md-3"><span class="text-secondary small">Lương theo công</span><div>@item.LuongCoBan.ToString("N0") đ</div></div>
+                    <div class="col-6 col-md-3"><span class="text-secondary small">Phụ cấp</span><div>@item.PhuCap.ToString("N0") đ</div></div>
+                    <div class="col-6 col-md-3"><span class="text-secondary small">Tiền làm thêm giờ</span><div>@item.OTAmount.ToString("N0") đ</div></div>
+                    <div class="col-6 col-md-3"><span class="text-secondary small">BHXH</span><div>@item.BHXH.ToString("N0") đ</div></div>
+                    <div class="col-6 col-md-3"><span class="text-secondary small">BHYT</span><div>@item.BHYT.ToString("N0") đ</div></div>
+                    <div class="col-6 col-md-3"><span class="text-secondary small">Thuế TNCN</span><div>@item.ThueTNCN.ToString("N0") đ</div></div>
+                    <div class="col-6 col-md-3"><span class="text-secondary small">Khấu trừ khác</span><div>@item.KhauTru.ToString("N0") đ</div></div>
+                    <div class="col-6 col-md-3"><span class="text-secondary small">Thực lĩnh</span><strong class="text-success">@item.ThucLinh.ToString("N0") đ</strong></div>
+                </div>
+            </div>
+        </div>
+    }
+}
