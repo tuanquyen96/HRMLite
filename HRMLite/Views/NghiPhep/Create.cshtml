@@ -1,10 +1,10 @@
 @{ ViewData["Title"] = "Tạo đơn nghỉ"; }
-<h2>Tạo đơn nghỉ phép / đi trễ / về sớm</h2>
+<h2>Tạo đơn nghỉ phép / tăng ca / giải trình</h2>
 @if(TempData["Error"] != null){<div class="alert alert-danger">@TempData["Error"]</div>}
-<form method="post"><div class="mb-3"><label class="form-label">Loại đơn</label><select name="leaveType" class="form-select"><option>Phép năm</option><option>Không lương</option><option>Đi trễ</option><option>Về sớm</option><option>Làm thêm giờ (OT)</option></select></div>
+<form method="post">@Html.AntiForgeryToken()<div class="mb-3"><label class="form-label">Loại đơn</label><select name="leaveType" class="form-select"><option>Phép năm</option><option>Không lương</option><option>Giải trình quên chấm công</option><option>Làm thêm giờ (OT)</option></select></div>
 <div class="mb-3"><label class="form-label">Từ ngày</label><input name="startDate" type="date" class="form-control" required /></div>
 <div class="mb-3"><label class="form-label">Đến ngày</label><input name="endDate" type="date" class="form-control" required /></div>
 <div class="mb-3"><label class="form-label">Số giờ OT (chỉ nhập khi chọn Làm thêm giờ)</label><input name="overtimeHours" type="number" min="0" step="0.5" value="0" class="form-control" /></div>
-<div class="mb-3"><label class="form-label">Lý do</label><textarea name="reason" class="form-control" required></textarea></div>
+<div class="row g-2"><div class="col-md-6 mb-3"><label class="form-label">Giờ vào đề xuất (đơn giải trình)</label><input name="proposedCheckIn" type="datetime-local" class="form-control" /></div><div class="col-md-6 mb-3"><label class="form-label">Giờ ra đề xuất (đơn giải trình)</label><input name="proposedCheckOut" type="datetime-local" class="form-control" /></div></div><div class="mb-3"><label class="form-label">Lý do</label><textarea name="reason" class="form-control" required></textarea></div>
 <div class="form-check mb-3"><input name="emergency" value="true" type="checkbox" class="form-check-input" /><label class="form-check-label">Đơn đột xuất (không áp dụng điều kiện gửi trước 24 giờ)</label></div>
 <button class="btn btn-primary">Gửi đơn</button> <a asp-action="Index" class="btn btn-secondary">Quay lại</a></form>

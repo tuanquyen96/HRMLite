@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HRMLite.Controllers;
 
-[Authorize(Roles = "HR,Admin")]
+[Authorize(Roles = "HR,HRManager,Admin,Manager")]
 public class CaLamViecController(ApplicationDbContext db) : Controller
 {
     public async Task<IActionResult> Index() => View(await db.CaLamViecs.OrderBy(x => x.GioBatDau).ToListAsync());
@@ -15,7 +15,10 @@ public class CaLamViecController(ApplicationDbContext db) : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CaLamViec model)
     {
-        if (model.GioBatDau >= model.GioKetThuc) ModelState.AddModelError("", "Giờ kết thúc phải sau giờ bắt đầu.");
+        var shiftMinutes = (model.GioKetThuc - model.GioBatDau).TotalMinutes;
+        if (shiftMinutes <= 0) ModelState.AddModelError("", "Giờ kết thúc phải sau giờ bắt đầu.");
+        if (model.ThoiGianNghi < 0 || model.ThoiGianNghi >= shiftMinutes) ModelState.AddModelError(nameof(model.ThoiGianNghi), "Thời gian nghỉ phải nhỏ hơn tổng thời lượng ca.");
+        if (model.ThoiGianCho < 0) ModelState.AddModelError(nameof(model.ThoiGianCho), "Thời gian cho phép không được âm.");
         if (!ModelState.IsValid) return View(model);
         db.CaLamViecs.Add(model); await db.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
@@ -30,7 +33,10 @@ public class CaLamViecController(ApplicationDbContext db) : Controller
     public async Task<IActionResult> Edit(int id, CaLamViec model)
     {
         if (id != model.Id) return BadRequest();
-        if (model.GioBatDau >= model.GioKetThuc) ModelState.AddModelError("", "Giờ kết thúc phải sau giờ bắt đầu.");
+        var shiftMinutes = (model.GioKetThuc - model.GioBatDau).TotalMinutes;
+        if (shiftMinutes <= 0) ModelState.AddModelError("", "Giờ kết thúc phải sau giờ bắt đầu.");
+        if (model.ThoiGianNghi < 0 || model.ThoiGianNghi >= shiftMinutes) ModelState.AddModelError(nameof(model.ThoiGianNghi), "Thời gian nghỉ phải nhỏ hơn tổng thời lượng ca.");
+        if (model.ThoiGianCho < 0) ModelState.AddModelError(nameof(model.ThoiGianCho), "Thời gian cho phép không được âm.");
         if (!ModelState.IsValid) return View(model);
         db.CaLamViecs.Update(model); await db.SaveChangesAsync();
         return RedirectToAction(nameof(Index));

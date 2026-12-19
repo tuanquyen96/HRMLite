@@ -18,6 +18,8 @@ builder.Services.Configure<PayrollOptions>(builder.Configuration.GetSection("Pay
 builder.Services.AddScoped<AttendanceService>();
 builder.Services.AddScoped<LeaveService>();
 builder.Services.AddScoped<PayrollService>();
+builder.Services.AddSingleton<XlsxExportService>();
+builder.Services.AddHostedService<AttendanceAutoCloseService>();
 
 builder.Services.AddIdentity<AppUser, VaiTro>(options =>
 {
@@ -25,6 +27,7 @@ builder.Services.AddIdentity<AppUser, VaiTro>(options =>
     options.Password.RequireDigit = true;
     options.Password.RequireUppercase = true;
     options.Password.RequireLowercase = true;
+    options.Lockout.AllowedForNewUsers = true;
     options.Lockout.MaxFailedAccessAttempts = 5;
 })
 .AddEntityFrameworkStores<ApplicationDbContext>()

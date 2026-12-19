@@ -55,7 +55,7 @@
                 <small>Mở phân hệ nghỉ phép</small>
             </a>
         </div>
-        @if (User.IsInRole("HR") || User.IsInRole("Admin") || User.IsInRole("Manager"))
+        @if (User.IsInRole("HR") || User.IsInRole("HRManager") || User.IsInRole("Admin") || User.IsInRole("Manager"))
         {
             <div class="col-md-6">
                 <a class="module-card" asp-controller="CaLamViec" asp-action="Index">
@@ -74,7 +74,7 @@
                 </a>
             </div>
         }
-        @if (User.IsInRole("HR") || User.IsInRole("Admin"))
+        @if (User.IsInRole("HR") || User.IsInRole("HRManager") || User.IsInRole("Admin") || User.IsInRole("Manager"))
         {
             <div class="col-md-6">
                 <a class="module-card" asp-controller="BangLuong" asp-action="Index">

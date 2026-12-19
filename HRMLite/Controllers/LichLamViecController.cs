@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HRMLite.Controllers;
 
-[Authorize(Roles = "HR,Admin,Manager")]
+[Authorize(Roles = "HR,HRManager,Admin,Manager")]
 public class LichLamViecController(ApplicationDbContext db) : Controller
 {
     public async Task<IActionResult> Index(DateTime? date)
@@ -27,6 +27,10 @@ public class LichLamViecController(ApplicationDbContext db) : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(LichLamViec model)
     {
+        if (!await db.NhanViens.AnyAsync(x => x.Id == model.NhanVienId && !x.IsDeleted && (x.TrangThai == "Đang làm" || x.TrangThai == "Thử việc")))
+            ModelState.AddModelError(nameof(model.NhanVienId), "Nhân viên không hợp lệ hoặc đã nghỉ việc.");
+        if (!await db.CaLamViecs.AnyAsync(x => x.Id == model.CaLamViecId && x.IsActive))
+            ModelState.AddModelError(nameof(model.CaLamViecId), "Ca làm việc không hợp lệ hoặc đã ngừng hoạt động.");
         if (await db.LichLamViecs.AnyAsync(x => x.NhanVienId == model.NhanVienId && x.NgayLam == model.NgayLam.Date))
             ModelState.AddModelError("", "Nhân viên đã có lịch làm việc trong ngày này.");
         if (!ModelState.IsValid) { await LoadLists(); return View(model); }
@@ -49,7 +53,7 @@ public class LichLamViecController(ApplicationDbContext db) : Controller
 
     private async Task LoadLists()
     {
-        ViewBag.Employees = new SelectList(await db.NhanViens.Where(x => !x.IsDeleted && x.TrangThai == "Đang làm").OrderBy(x => x.HoTen).ToListAsync(), "Id", "HoTen");
+        ViewBag.Employees = new SelectList(await db.NhanViens.Where(x => !x.IsDeleted && (x.TrangThai == "Đang làm" || x.TrangThai == "Thử việc")).OrderBy(x => x.HoTen).ToListAsync(), "Id", "HoTen");
         ViewBag.Shifts = new SelectList(await db.CaLamViecs.Where(x => x.IsActive).OrderBy(x => x.GioBatDau).ToListAsync(), "Id", "TenCa");
     }
 }

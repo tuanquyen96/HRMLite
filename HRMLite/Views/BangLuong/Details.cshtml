@@ -1,10 +1,12 @@
 @model HRMLite.Models.BangLuong
-@{ ViewData["Title"] = "Chi tiết bảng lương"; }
-<h2>Bảng lương tháng @Model.Thang/@Model.Nam</h2>
-@if(TempData["Error"] != null){<div class="alert alert-danger">@TempData["Error"]</div>}
-@if(TempData["Success"] != null){<div class="alert alert-success">@TempData["Success"]</div>}
-<p>Trạng thái: <strong>@Model.TrangThai</strong> | Tổng thực lĩnh: <strong>@Model.TongTien.ToString("N0") đ</strong></p>
-@if(Model.TrangThai=="Draft"){<form asp-action="Approve" method="post"><input type="hidden" name="id" value="@Model.Id" /><button class="btn btn-success">Chốt bảng lương</button></form>}
-<table class="table table-bordered mt-3"><thead><tr><th>Nhân viên</th><th>Công chuẩn</th><th>Công thực tế</th><th>Lương theo công</th><th>Phụ cấp</th><th>OT</th><th>BHXH</th><th>BHYT</th><th>Thuế TNCN</th><th>Khấu trừ khác</th><th>Thực lĩnh</th></tr></thead><tbody>
-@foreach(var x in Model.ChiTiets){<tr><td>@x.NhanVien?.HoTen</td><td>@x.NgayCongChuan</td><td>@x.NgayCongThucTe</td><td>@x.LuongCoBan.ToString("N0")</td><td>@x.PhuCap.ToString("N0")</td><td>@x.OTAmount.ToString("N0")</td><td>@x.BHXH.ToString("N0")</td><td>@x.BHYT.ToString("N0")</td><td>@x.ThueTNCN.ToString("N0")</td><td>@x.KhauTru.ToString("N0")</td><td>@x.ThucLinh.ToString("N0")</td></tr>}
-</tbody></table><a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+@{ ViewData["Title"] = "Chi tiết bảng lương"; var isEmployee = (bool?)ViewBag.IsEmployee == true; }
+<h2>@(isEmployee ? "Phiếu lương cá nhân" : $"Bảng lương tháng {Model.Thang}/{Model.Nam}")</h2>
+@if (TempData["Error"] != null) { <div class="alert alert-danger">@TempData["Error"]</div> }
+@if (TempData["Success"] != null) { <div class="alert alert-success">@TempData["Success"]</div> }
+<p>Kỳ lương: <strong>@Model.Thang/@Model.Nam</strong> | Trạng thái: <strong>@Model.TrangThai</strong>@if (!isEmployee) { <span> | Tổng thực lĩnh: <strong>@Model.TongTien.ToString("N0") đ</strong></span> }</p>
+@if (!isEmployee && Model.TrangThai == "Draft") { <form asp-action="Approve" method="post" class="d-inline"><input type="hidden" name="id" value="@Model.Id"/><button class="btn btn-success">Chốt khóa kỳ lương</button></form> <a asp-action="ExportExcel" asp-route-id="@Model.Id" class="btn btn-outline-success">Xuất Excel</a> }
+<div class="table-responsive mt-3"><table class="table table-bordered table-sm align-middle"><thead><tr>@if (!isEmployee) { <th>Nhân viên</th> }<th>Công chuẩn</th><th>Công thực tế</th><th>Lương theo công</th><th>Phụ cấp</th><th>Thưởng</th><th>OT</th><th>BHXH</th><th>BHYT</th><th>BHTN</th><th>Thuế TNCN</th><th>Khấu trừ</th><th>Khấu trừ bổ sung</th><th>Thực lĩnh</th></tr></thead><tbody>
+@foreach (var x in Model.ChiTiets) { <tr>@if (!isEmployee) { <td>@x.NhanVien?.MaNhanVien - @x.NhanVien?.HoTen</td> }<td>@x.NgayCongChuan</td><td>@x.NgayCongThucTe</td><td>@x.LuongCoBan.ToString("N0")</td><td>@x.PhuCap.ToString("N0")</td><td>@x.Thuong.ToString("N0")</td><td>@x.OTAmount.ToString("N0")</td><td>@x.BHXH.ToString("N0")</td><td>@x.BHYT.ToString("N0")</td><td>@x.BHTN.ToString("N0")</td><td>@x.ThueTNCN.ToString("N0")</td><td>@x.KhauTru.ToString("N0")</td><td>@x.KhauTruBoSung.ToString("N0")</td><td><strong>@x.ThucLinh.ToString("N0") đ</strong></td></tr> }
+</tbody></table></div>
+@if (!isEmployee && Model.TrangThai == "Draft") { <div class="card p-3 mt-3"><h5>Điều chỉnh thưởng / khấu trừ bổ sung</h5><form asp-action="AdjustDetail" method="post" class="row g-2"><input type="hidden" name="payrollId" value="@Model.Id"/><div class="col-md-4"><label class="form-label">Phiếu lương</label><select name="detailId" class="form-select">@foreach (var x in Model.ChiTiets) { <option value="@x.Id">@x.NhanVien?.MaNhanVien - @x.NhanVien?.HoTen</option> }</select></div><div class="col-md-3"><label class="form-label">Thưởng (VNĐ)</label><input type="number" name="bonus" min="0" step="1000" value="0" class="form-control"/></div><div class="col-md-3"><label class="form-label">Khấu trừ bổ sung (VNĐ)</label><input type="number" name="extraDeduction" min="0" step="1000" value="0" class="form-control"/></div><div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary">Cập nhật</button></div></form></div> }
+<a asp-action="Index" class="btn btn-secondary mt-3">Quay lại</a>

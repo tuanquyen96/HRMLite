@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HRMLite.Controllers.Api;
 
-[ApiController, Route("api/employees"), Authorize(Roles = "HR,Admin")]
+[ApiController, Route("api/employees"), Authorize(Roles = "HR,HRManager,Admin,Manager")]
 public class EmployeesApiController(ApplicationDbContext db) : ControllerBase
 {
     [HttpGet]

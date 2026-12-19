@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HRMLite.Controllers.Api;
 
-public record CreateLeaveRequest(string LeaveType, DateTime StartDate, DateTime EndDate, string Reason, bool IsEmergency, decimal OvertimeHours = 0);
+public record CreateLeaveRequest(string LeaveType, DateTime StartDate, DateTime EndDate, string Reason, bool IsEmergency, decimal OvertimeHours = 0, DateTime? ProposedCheckIn = null, DateTime? ProposedCheckOut = null);
 public record ReviewLeaveRequest(bool Approve, string? Reason);
 
 [ApiController, AutoValidateAntiforgeryToken, Route("api/leave-requests"), Authorize]
@@ -20,7 +20,7 @@ public class LeaveRequestsApiController(LeaveService service, UserManager<AppUse
         var user = await users.GetUserAsync(User);
         if (user == null) return Unauthorized();
         var query = db.NghiPheps.Include(x => x.NhanVien).AsQueryable();
-        if (!User.IsInRole("HR") && !User.IsInRole("Admin") && !User.IsInRole("Manager"))
+        if (!User.IsInRole("HR") && !User.IsInRole("HRManager") && !User.IsInRole("Admin") && !User.IsInRole("Manager"))
         {
             if (user.NhanVienId == null) return Forbid();
             query = query.Where(x => x.NhanVienId == user.NhanVienId);
@@ -38,11 +38,11 @@ public class LeaveRequestsApiController(LeaveService service, UserManager<AppUse
         var user = await users.GetUserAsync(User);
         if (user?.NhanVienId == null) return Forbid();
         var result = await service.CreateAsync(user.NhanVienId.Value, input.LeaveType,
-            input.StartDate, input.EndDate, input.Reason, input.IsEmergency, DateTime.Now, input.OvertimeHours, ct);
+            input.StartDate, input.EndDate, input.Reason, input.IsEmergency, DateTime.Now, input.OvertimeHours, input.ProposedCheckIn, input.ProposedCheckOut, ct);
         return result.Success ? CreatedAtAction(nameof(List), result) : BadRequest(result);
     }
 
-    [HttpPut("{id:int}/approve"), Authorize(Roles = "HR,Admin,Manager")]
+    [HttpPut("{id:int}/approve"), Authorize(Roles = "HR,HRManager,Admin,Manager")]
     public async Task<IActionResult> Review(int id, ReviewLeaveRequest input, CancellationToken ct)
     {
         var user = await users.GetUserAsync(User);

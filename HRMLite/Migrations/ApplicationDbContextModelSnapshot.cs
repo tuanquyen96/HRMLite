@@ -171,6 +171,12 @@ namespace HRMLite.Migrations
                     b.Property<DateTime>("NgayTao")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("NgayChot")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("SoNgayCongChuan")
+                        .HasColumnType("int");
+
                     b.Property<int>("Thang")
                         .HasColumnType("int");
 
@@ -252,6 +258,9 @@ namespace HRMLite.Migrations
                     b.Property<int>("ThoiGianCho")
                         .HasColumnType("int");
 
+                    b.Property<int>("ThoiGianNghi")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("CaLamViecs");
@@ -268,6 +277,9 @@ namespace HRMLite.Migrations
                     b.Property<decimal>("BHXH")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<decimal>("BHTN")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<decimal>("BHYT")
                         .HasColumnType("decimal(18,2)");
 
@@ -275,6 +287,9 @@ namespace HRMLite.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("KhauTru")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("KhauTruBoSung")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("LuongCoBan")
@@ -293,6 +308,9 @@ namespace HRMLite.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("PhuCap")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Thuong")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("ThucLinh")
@@ -328,6 +346,15 @@ namespace HRMLite.Migrations
                     b.Property<DateTime?>("CheckOut")
                         .HasColumnType("datetime2");
 
+                    b.Property<decimal>("CongThucTe")
+                        .HasColumnType("decimal(4,2)");
+
+                    b.Property<int>("PhutDiTre")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PhutVeSom")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("SoGio")
                         .HasColumnType("decimal(6,2)");
 
@@ -357,6 +384,9 @@ namespace HRMLite.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("LuongDongBaoHiem")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("PhuCapChucVu")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("MaChucVu")
@@ -390,7 +420,16 @@ namespace HRMLite.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<decimal>("MucLuong")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("MucLuongDongBaoHiem")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("PhuCapAnTrua")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<DateTime>("NgayBatDau")
@@ -480,6 +519,12 @@ namespace HRMLite.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("DenNgay")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("GioVaoDeXuat")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("GioRaDeXuat")
                         .HasColumnType("datetime2");
 
                     b.Property<bool>("LaDotXuat")
